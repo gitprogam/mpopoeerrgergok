@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#05050c" />
+    <title>NEON BEAT : SYNTHWAVE RHYTHM EXPERIENCE</title>
+  </head>
+  <body>
+    <div class="space-bg"></div>
+    <div class="grid-bg"></div>
+
+    <main class="app-container">
+      <!-- Loading Overlay -->
+      <div id="loading-screen" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Generating Chart...</div>
+      </div>
+
+      <!-- Start Screen -->
+      <div id="start-screen" class="screen">
+        <div class="glass-panel" style="width: 85%; max-width: 900px;">
+          <h1 class="title">NEON BEAT</h1>
+          <div class="subtitle">Synthwave Rhythm Experience</div>
+
+          <div class="setup-grid">
+            <!-- Song Selection -->
+            <div class="setup-section">
+              <h3>Select Song</h3>
+              <div class="option-list" id="song-list">
+                <button class="btn-option selected" data-song="0">
+                  <div>
+                    <div style="font-weight: 700;">Retro Horizon</div>
+                    <div style="font-size: 12px; opacity: 0.6;">125 BPM • Synthwave Beat</div>
+                  </div>
+                </button>
+                <button class="btn-option" data-song="1">
+                  <div>
+                    <div style="font-weight: 700;">Cyber Grid</div>
+                    <div style="font-size: 12px; opacity: 0.6;">135 BPM • Cyberpunk Techno</div>
+                  </div>
+                </button>
+                <button class="btn-option" data-song="2">
+                  <div>
+                    <div style="font-weight: 700;">Overdrive</div>
+                    <div style="font-size: 12px; opacity: 0.6;">142 BPM • Hi-NRG Electro</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div class="setup-section">
+              <h3>Difficulty</h3>
+              <div class="option-list" id="diff-list">
+                <button class="btn-option selected" data-diff="easy">
+                  <div>
+                    <div style="font-weight: 700; color: var(--neon-cyan);">EASY</div>
+                    <div style="font-size: 12px; opacity: 0.6;">Relaxed beat & basic notes</div>
+                  </div>
+                </button>
+                <button class="btn-option" data-diff="normal">
+                  <div>
+                    <div style="font-weight: 700; color: var(--neon-purple);">NORMAL</div>
+                    <div style="font-size: 12px; opacity: 0.6;">Standard rhythm patterns</div>
+                  </div>
+                </button>
+                <button class="btn-option" data-diff="hard">
+                  <div>
+                    <div style="font-weight: 700; color: var(--neon-magenta);">HARD</div>
+                    <div style="font-size: 12px; opacity: 0.6;">Intense speed & holding notes</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button id="play-button" class="btn-play">START SYSTEM</button>
+
+          <div class="controls-info">
+            <div>Lane 1: <span class="key-badge">D</span></div>
+            <div>Lane 2: <span class="key-badge">F</span></div>
+            <div>Lane 3: <span class="key-badge">J</span></div>
+            <div>Lane 4: <span class="key-badge">K</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="game-screen" class="screen hidden">
+        <canvas id="game-canvas"></canvas>
+
+        <div class="game-hud">
+          <div class="hud-panel">
+            <div class="hud-label">Score</div>
+            <div id="hud-score" class="hud-value">000,000</div>
+          </div>
+
+          <div class="hud-panel hud-song">
+            <div id="hud-song-title" class="song-title">Retro Horizon</div>
+            <div id="hud-song-desc" class="song-artist">125 BPM • Synthwave Beat</div>
+          </div>
+
+          <div class="hud-panel" style="text-align: right;">
+            <div class="hud-label">Accuracy</div>
+            <div id="hud-accuracy" class="hud-value">100.00%</div>
+          </div>
+        </div>
+
+        <div class="game-overlay">
+          <div id="judgment-text" class="judgment-text">Perfect</div>
+          <div id="combo-text" class="combo-text">
+            <span id="combo-count">0</span>
+            <div class="combo-label">Combo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div id="results-screen" class="screen hidden">
+        <div class="glass-panel" style="width: 80%; max-width: 750px;">
+          <h2 class="title" style="margin-bottom: 10px;">ANALYSIS COMPLETE</h2>
+          <div class="subtitle" id="result-song-info" style="margin-bottom: 30px;">Retro Horizon (Normal)</div>
+
+          <div class="results-content">
+            <div class="rank-showcase">
+              <div class="rank-label">Rank</div>
+              <div id="result-rank" class="rank-letter S">S</div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item highlight">
+                <span class="stat-label">Final Score</span>
+                <span id="result-score" class="stat-value">985,230</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Max Combo</span>
+                <span id="result-max-combo" class="stat-value">142</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Accuracy</span>
+                <span id="result-accuracy" class="stat-value">98.54%</span>
+              </div>
+              <div class="stat-item" style="margin-top: 10px;">
+                <span class="stat-label" style="color: var(--neon-cyan);">Perfect</span>
+                <span id="result-perfect" class="stat-value">130</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label" style="color: var(--neon-magenta);">Great</span>
+                <span id="result-great" class="stat-value">10</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label" style="color: var(--neon-yellow);">Good</span>
+                <span id="result-good" class="stat-value">2</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label" style="color: #6c757d;">Miss</span>
+                <span id="result-miss" class="stat-value">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button id="restart-button" class="btn-play" style="font-size: 16px; padding: 12px 40px;">RETRY</button>
+            <button id="menu-button" class="btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
